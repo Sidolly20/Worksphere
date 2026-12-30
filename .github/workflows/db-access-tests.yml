@@ -1,0 +1,35 @@
+name: Database access tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run each test suite on a fresh database
+        run: |
+          set -e
+          for t in rls_tests 02_staff_number_tests 03_option2_and_documents_tests 04_settings_tests 05_self_service_tests; do
+            echo "=== $t"
+            createdb "$t"
+            files="supabase/tests/00_supabase_stubs.sql $(ls supabase/migrations/*.sql) supabase/tests/rls_tests.sql"
+            if [ "$t" != "rls_tests" ]; then files="$files supabase/tests/$t.sql"; fi
+            for f in $files; do
+              psql -q -v ON_ERROR_STOP=1 -d "$t" -f "$f"
+            done
+          done
