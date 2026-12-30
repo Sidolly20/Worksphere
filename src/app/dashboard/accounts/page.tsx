@@ -12,6 +12,7 @@ const MESSAGES: Record<string, string> = {
   invalid: 'Please check the details you entered.',
   invite: 'The invitation could not be sent. Check the email address.',
   profile: 'No employee record has this staff number, so the login was removed.',
+  mismatch: 'The email does not match the work email on that staff record.',
   role_refused: 'The database refused this change.',
   norows: 'That account could not be found.',
 }

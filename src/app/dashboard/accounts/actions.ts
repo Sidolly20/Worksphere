@@ -24,6 +24,16 @@ export async function inviteAccount(formData: FormData) {
   }
 
   const admin = createAdminClient()
+
+  // The invite email must be the work email on that staff record.
+  const { data: record, error: recordError } = await admin
+    .from('employee_records')
+    .select('work_email')
+    .eq('employee_number', employeeNumber)
+    .maybeSingle()
+  if (recordError || !record || record.work_email?.trim().toLowerCase() !== email) {
+    redirect(`${PAGE}?error=mismatch`)
+  }
   const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, {
     data: { full_name: fullName },
     redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/login`,
