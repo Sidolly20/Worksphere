@@ -50,14 +50,13 @@ const navigation: Record<WorkSphereRole, NavigationSection[]> = {
       items: [
         { name: 'Overview', icon: '◫', active: true },
         { name: 'Organisation', icon: '⌂' },
-        { name: 'User Accounts', icon: '♙' },
+        { name: 'User Accounts', icon: '♙', href: '/dashboard/accounts' },
         { name: 'Roles & Permissions', icon: '◇' },
       ],
     },
     {
       heading: 'HUMAN RESOURCES',
       items: [
-        { name: 'Employee Records', icon: '♧', href: '/dashboard/employees' },
         { name: 'Recruitment', icon: '＋' },
         { name: 'Onboarding', icon: '↗' },
         { name: 'Attendance', icon: '◷' },
@@ -70,8 +69,8 @@ const navigation: Record<WorkSphereRole, NavigationSection[]> = {
       heading: 'SYSTEM',
       items: [
         { name: 'Reports & Analytics', icon: '▥' },
-        { name: 'System Settings', icon: '⚙' },
-        { name: 'Audit Logs', icon: '≡' },
+        { name: 'System Settings', icon: '⚙', href: '/dashboard/settings' },
+        { name: 'Audit Logs', icon: '≡', href: '/dashboard/accounts' },
       ],
     },
   ],
@@ -83,6 +82,9 @@ const navigation: Record<WorkSphereRole, NavigationSection[]> = {
         { name: 'Overview', icon: '◫', active: true },
         { name: 'HR Administration', icon: '▤' },
         { name: 'Employee Records', icon: '♧', href: '/dashboard/employees' },
+        { name: 'HR Documents', icon: '≡', href: '/dashboard/documents' },
+        { name: 'User Accounts', icon: '♙', href: '/dashboard/accounts' },
+        { name: 'System Settings', icon: '⚙', href: '/dashboard/settings' },
         { name: 'HR Planning', icon: '⌂' },
       ],
     },
@@ -126,7 +128,7 @@ const navigation: Record<WorkSphereRole, NavigationSection[]> = {
       heading: 'MANAGER WORKSPACE',
       items: [
         { name: 'Overview', icon: '◫', active: true },
-        { name: 'My Team', icon: '♙' },
+        { name: 'My Team', icon: '♙', href: '/dashboard/team' },
         { name: 'Team Attendance', icon: '◷' },
       ],
     },
@@ -146,8 +148,8 @@ const navigation: Record<WorkSphereRole, NavigationSection[]> = {
       heading: 'MY WORKSPACE',
       items: [
         { name: 'Overview', icon: '◫', active: true },
-        { name: 'My Profile', icon: '♙' },
-        { name: 'My Documents', icon: '▤' },
+        { name: 'My Profile', icon: '♙', href: '/dashboard/profile' },
+        { name: 'My Documents', icon: '▤', href: '/dashboard/documents' },
       ],
     },
     {

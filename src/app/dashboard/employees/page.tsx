@@ -9,7 +9,7 @@ export const instant = false
 export default async function EmployeeRecordsPage() {
     await connection()
 
-    await requireRole(['administrator', 'hr_officer'])
+    await requireRole(['hr_officer'])
 
     const supabase = await createClient()
 
@@ -43,8 +43,7 @@ export default async function EmployeeRecordsPage() {
                         Employee Records
                     </h1>
                     <p className="mt-2 text-sm text-slate-500">
-                        Maintain and review authorised employee information at NEXORA
-                        BUSINESS SOLUTIONS.
+                        Maintain authorised employee information. Only HR can view these records.
                     </p>
                 </div>
             </header>
